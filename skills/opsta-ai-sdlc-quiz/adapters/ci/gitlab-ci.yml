@@ -1,0 +1,14 @@
+# Optional: fail merge request pipelines while the after quiz is still owed.
+# Include or copy into .gitlab-ci.yml. Change QUIZ_DIR if the project moved the quiz folder.
+quiz-pending:
+  stage: test
+  variables:
+    QUIZ_DIR: quiz
+  script:
+    - |
+      if [ -e "$QUIZ_DIR/PENDING" ]; then
+        echo "$QUIZ_DIR/PENDING exists: the after quiz for this work has not been done."
+        exit 1
+      fi
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

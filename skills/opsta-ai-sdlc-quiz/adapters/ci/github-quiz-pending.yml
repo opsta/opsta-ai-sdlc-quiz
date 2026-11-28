@@ -1,0 +1,24 @@
+# Optional: fail pull requests while the after quiz is still owed.
+# Copy to .github/workflows/quiz-pending.yml. Change QUIZ_DIR if the project moved the quiz folder.
+# No checkout action is needed: the job asks the GitHub API whether the file exists at the PR head.
+name: quiz-pending
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  quiz-pending:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      QUIZ_DIR: quiz
+    steps:
+      - name: Fail if the after quiz is still owed
+        run: |
+          status=$(gh api -i "repos/$REPO/contents/$QUIZ_DIR/PENDING?ref=$HEAD_SHA" 2>/dev/null | head -n 1 | awk '{print $2}')
+          case "$status" in
+            200) echo "$QUIZ_DIR/PENDING exists: the after quiz for this work has not been done."; exit 1 ;;
+            404) echo "No $QUIZ_DIR/PENDING: no quiz owed." ;;
+            *) echo "Could not check $QUIZ_DIR/PENDING (HTTP ${status:-none}); failing to be safe."; exit 1 ;;
+          esac

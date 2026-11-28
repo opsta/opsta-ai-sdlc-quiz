@@ -1,0 +1,14 @@
+{
+  "name": "opsta-ai-sdlc-quiz",
+  "description": "Use BEFORE writing code when asked to implement or build a plan, spec or PLAN.md, and before merging or releasing AI-built work. Sealed two-way quiz: AI and human confirm one understanding.",
+  "owner": {
+    "name": "Opsta (Thailand) Co., Ltd."
+  },
+  "plugins": [
+    {
+      "name": "opsta-ai-sdlc-quiz",
+      "source": "./",
+      "description": "Use BEFORE writing code when asked to implement or build a plan, spec or PLAN.md, and before merging or releasing AI-built work. Sealed two-way quiz: AI and human confirm one understanding."
+    }
+  ]
+}

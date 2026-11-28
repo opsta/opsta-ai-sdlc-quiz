@@ -1,0 +1,15 @@
+{
+  "name": "opsta-quiz",
+  "version": "0.1.0",
+  "description": "Sealed two-way shared-understanding quiz at four points of the AI-DLC workflow. Runs the opsta-ai-sdlc-quiz skill; this plugin only says where and how big.",
+  "author": { "name": "Opsta (Thailand) Co., Ltd." },
+  "license": "Apache-2.0",
+  "dependencies": ["core"],
+  "aidlc": {
+    "marketplace": "opsta-quiz-plugins",
+    "contributes": {
+      "stages": "stages/",
+      "overlays": "contributions/"
+    }
+  }
+}

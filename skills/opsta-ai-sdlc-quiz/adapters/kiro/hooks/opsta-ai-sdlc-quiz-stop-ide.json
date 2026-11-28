@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "opsta-ai-sdlc-quiz: after quiz owed (Kiro IDE)",
+      "description": "Kiro IDE cannot make the agent continue on Stop, so ask the human once per session while quiz/PENDING exists.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/skills/opsta-ai-sdlc-quiz/adapters/kiro/hooks/quiz-stop.sh --note"
+      },
+      "timeout": 10,
+      "confirm": {
+        "question": "An after-work quiz may still be owed (quiz/PENDING). Is the work finished or about to be merged or released?",
+        "confirmCommand": "bash .kiro/skills/opsta-ai-sdlc-quiz/adapters/kiro/hooks/quiz-stop.sh --confirm",
+        "options": [
+          { "id": "quiz", "label": "Yes: run the after quiz now", "run": true },
+          { "id": "later", "label": "Not yet: keep working", "run": false }
+        ]
+      }
+    }
+  ]
+}

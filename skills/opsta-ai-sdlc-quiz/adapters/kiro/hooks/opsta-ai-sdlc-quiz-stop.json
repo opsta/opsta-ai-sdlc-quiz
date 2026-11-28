@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "opsta-ai-sdlc-quiz: after quiz owed (Kiro CLI V3)",
+      "description": "While quiz/PENDING exists, block the first stop of a session once so the agent proposes the after quiz.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/skills/opsta-ai-sdlc-quiz/adapters/kiro/hooks/quiz-stop.sh"
+      },
+      "timeout": 10
+    }
+  ]
+}
