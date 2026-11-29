@@ -96,7 +96,8 @@ outside the project. AI-DLC must already be set up in the project (`aidlc config
    Before composing into a real project you can dry-run it on a temporary copy:
    `aidlc plugin test <skill>/adapters/aidlc/opsta-quiz --install <project> --harness claude` (must print
    `Plugin test: CLEAN`).
-5. **Commit** the changed `.claude/` (or `.kiro/`) files in the project so teammates get the same workflow.
+5. **Ask the user** whether to commit the changed `.claude/` (or `.kiro/`) files so teammates get the same workflow;
+   only after a yes, commit that path alone (`git commit -m "..." -- .claude`), never other staged work, never push.
 
 ## Update
 

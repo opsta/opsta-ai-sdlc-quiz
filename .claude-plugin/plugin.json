@@ -1,6 +1,6 @@
 {
   "name": "opsta-ai-sdlc-quiz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Use BEFORE writing code when asked to implement or build a plan, spec or PLAN.md, and before merging or releasing AI-built work. Sealed two-way quiz: AI and human confirm one understanding.",
   "author": {
     "name": "Opsta (Thailand) Co., Ltd."

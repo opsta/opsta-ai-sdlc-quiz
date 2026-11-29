@@ -63,8 +63,9 @@ cat .kiro/skills/opsta-ai-sdlc-quiz/INSTALLED
 rm -rf "$tmp"
 ```
 
-Then, if the project is in git, commit `.kiro/` so everyone on the project gets the same quiz rules. Tell
-the user what was installed and the `tree:` line.
+Then tell the user what was installed and the `tree:` line, and ask whether to commit it so everyone on the
+project gets the same quiz rules. Only after a yes: `git add -- .kiro && git commit -m "..." -- .kiro` (this path
+only; never other staged work, never push).
 
 To move to a newer release, set `ref` in step 1 to the new tag and run steps 1 to 5 again; read the
 release notes first and commit the change so the whole project moves together. To try an unreleased version,
